@@ -1,5 +1,17 @@
-scikit-learn
-pandas
-pytest
-mlflow
-xgboost
+# Dipendenze dirette del progetto mlops (Python 3.11, vedi .python-version).
+# Versioni esatte = quelle dell'ambiente conda "mlops" in cui train.py e i test girano.
+# Usato anche dalla CI (.github/workflows/ci.yml: pip install -r requirements.txt).
+#
+# Ricreare l'ambiente con uv:
+#   uv venv
+#   uv pip install -r requirements.txt
+
+mlflow==3.14.0
+scikit-learn==1.9.0
+xgboost==3.2.0
+pandas==2.3.3
+matplotlib==3.11.0
+skops==0.14.0          # serializzazione dei modelli sklearn in mlflow; 0.16 rifiuta RandomForest senza skops_trusted_types
+
+# Test
+pytest==9.1.1
